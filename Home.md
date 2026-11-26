@@ -1,6 +1,8 @@
 How Flawment works, page by page. To install it, start with the
 [README](https://github.com/natalia-kut/flawment#quick-start).
 
+![Dashboard with the Flawiusz assistant, key numbers, a calendar and upcoming tasks](https://raw.githubusercontent.com/natalia-kut/flawment/main/.github/screenshots/dashboard.webp)
+
 | Page | What is in it |
 | --- | --- |
 | [Setup and configuration](Setup-and-configuration) | bootstrap, `.env`, migrations, sample data, troubleshooting |

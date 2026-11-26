@@ -14,6 +14,8 @@ project. The displayed **Planned** status corresponds to `TO_DO` in the database
 
 ## Project page
 
+![Project page with progress, status, period, next stage and the open tasks](https://raw.githubusercontent.com/natalia-kut/flawment/main/.github/screenshots/project.webp)
+
 Projects opens as cards. Clicking a project name shows its dedicated view; use
 the **Projects → project name** breadcrumb to return to the list. The selected
 project is stored in the URL, so refresh and browser back/forward preserve
@@ -43,6 +45,8 @@ assigned, by dragging a card or using **Move to** in task details.
 Failed validation in the task form keeps its values for correction.
 
 ## Task page
+
+![Task page with a file, a discussion and the details panel](https://raw.githubusercontent.com/natalia-kut/flawment/main/.github/screenshots/task.webp)
 
 Every task has its own page at `/?task=ID`, for everyone who sees its project. Get
 there with **Open task page** in the task dialog (Tasks board, project or dashboard);

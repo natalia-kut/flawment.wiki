@@ -1,5 +1,7 @@
 ## Workspace Tasks page
 
+![Tasks board grouped by project, with search and filters](https://raw.githubusercontent.com/natalia-kut/flawment/main/.github/screenshots/tasks.webp)
+
 The sidebar **Tasks** page displays an interactive board across projects returned
 by the authorized workspace loader. Standard users see their projects; super
 admins see all projects. Search titles and descriptions, or filter by project,

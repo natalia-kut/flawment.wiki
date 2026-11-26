@@ -29,6 +29,8 @@ open) with private, non-cached responses; super admins' photos stay hidden.
 
 ## Teams, people and job titles
 
+![Teams page with this month's new teammate and promotion, and a tile per team](https://raw.githubusercontent.com/natalia-kut/flawment/main/.github/screenshots/team.webp)
+
 **Teams** shows every team as a tile, your own first and marked **Your team**.
 Open a tile to see its people: availability, lead, job title and up to two
 skills; click a person for their contact details, birthday, start date, status
