@@ -1,7 +1,7 @@
 ## Profiles, statuses and celebrations
 
 Click your name/photo at the foot of the sidebar to open the account menu
-(**Set a status**, **Edit profile**, **Time off**, **Sign out**). **My profile**
+(**Set a status**, **My profile**, **Time off**, **Sign out**). **My profile**
 saves everything where you edit it, with no Save button: click a contact detail
 (phone, location, working hours, birthday, pronouns) to change it, add or remove
 skills as chips, and upload or remove your photo. Click a colleague's name or face
@@ -36,7 +36,8 @@ Open a tile to see its people: availability, lead, job title and up to two
 skills; click a person for their contact details, birthday, start date, status
 and all skills. The Dashboard shows your own team as rings with each person's
 open and late tasks (counted from projects you share) and who is away or
-celebrating today. **This month** on the Teams page greets everyone who joined
+celebrating today; you are always among them, and in a big team **+N more** leads to
+the team's page. **This month** on the Teams page greets everyone who joined
 this month (a super admin sees **New hires** to finish setting up above it). Empty teams are visible only to super admins.
 
 A super admin also creates, renames and deletes teams, adds people to a team
@@ -55,7 +56,8 @@ everyone congratulate them in the same card.
 
 **A super admin's dashboard** is about people rather than tasks: **Needs you**
 (requests to decide, who still needs a job title or a team, teams without a
-lead).
+lead), across the full width. It lists the first five people to set up, with **Show N more**
+for the rest, and **Set up →** opens that person's set-up on the Teams page.
 **People** (super admins only) lists every account to edit name, email, job title,
 team and lead. Job titles come from a shared list: type to pick one, or type a new
 name to add it. A new title is managerial when its name says so (manager, lead,

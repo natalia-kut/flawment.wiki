@@ -8,7 +8,9 @@ enable Show archived. Selecting the Archived status also reveals archived
 projects. Clear filters restores the default view, which excludes archived items.
 
 Completion is calculated from task statuses: completed tasks divided by all
-non-cancelled tasks. A project without active tasks shows 0%. Project status
+non-cancelled tasks. 100% means every task is done and 0% that none is: 199 of 200
+shows 99%, never 100%, and the ring turns green only when all are done. A project
+without active tasks shows "No tasks yet" instead of a percentage. Project status
 remains an independently managed value. Click anywhere on a card to open the
 project. The displayed **Planned** status corresponds to `TO_DO` in the database.
 
@@ -98,6 +100,6 @@ Contributors can read stages. Names are checked for duplicates within the projec
 Stage cards show the number of completed tasks and total tasks assigned.
 
 The task create/edit dialog includes **Stage**. A task can belong to one stage
-from the same project, or **No stage**. Filter tasks by stage in both project task
-lists and the workspace board. Task details show the stage without enlarging
+from the same project, or **No stage**. Filter tasks by stage on the workspace
+Tasks board. Task details show the stage without enlarging
 board cards. Deleting a stage preserves its tasks and clears their stage link.
