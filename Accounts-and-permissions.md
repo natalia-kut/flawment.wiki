@@ -5,6 +5,12 @@ of 10–128 characters). Registration signs you in automatically. Returning user
 sign in at `/login` with their email and password; use **Sign out** in the account
 menu (your name at the foot of the sidebar) to end the session. Email and username uniqueness is case-insensitive.
 
+To change your password, open **My profile** and use **Change password** on the Password
+card: enter the current one and the new one twice. Changing it signs you out on every other
+device; this one stays signed in. **Sign out other devices** on the same card does only that,
+for a lost phone or a shared computer. Wrong current passwords are limited like failed logins
+(10 tries per 15 minutes). There is no reset by email for a forgotten password.
+
 Bootstrap creates the local super admin with:
 
 - Email: `admin@flawment.local`
