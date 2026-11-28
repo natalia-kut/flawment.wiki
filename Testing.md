@@ -8,10 +8,18 @@ Unit tests cover password hashing, permissions, project and task filters, overdu
 dates, progress, workspace task aggregation, time off, birthdays, anniversaries and
 statuses. Integration tests check account and project access (who may start a
 project and name coordinators), task creation/editing/deletion by each role, status
-changes, the task page, its comments and files, stages, profiles, teams, job titles, time off and who may see what. They require the migrated PostgreSQL
-database, create temporary records and remove them afterward. They run
-sequentially to avoid interfering transactions on the shared database. Run them
-against a local development database. To check the UI manually, sign in as a sample
+changes, the task page, its comments and files, stages, profiles, teams, job titles, time off and who may see what,
+access tokens, the calendar feed, notifications, Slack and Discord webhooks and deadline reminders.
+
+They run on a database of their own beside yours: for `flawment` it is `flawment_test`,
+which `npm run test:integration` creates on first use and migrates on every run. Your
+data never changes, and it cannot change the results either, which matters for jobs that
+cover the whole database, such as the deadline reminders. Only the database server must be
+running (`npm run db:up`). Tests create their records with a unique prefix and remove them
+afterward, also after a failure, and run one file at a time. To run one file:
+`npm run test:integration -- tests/integration/tasks.test.ts`.
+
+To check the UI manually, sign in as a sample
 manager (for example `aleksandra.lewandowska@flawment.dev`) and a contributor
 (`michal.zielinski@flawment.dev`, password `flawment123`) and compare what each can do.
 
