@@ -1,4 +1,4 @@
-## Signing up and the super admin
+## Signing up and the administrator
 
 Open `/register` to create a standard account (username, name, email and a password
 of 10–128 characters). Registration signs you in automatically. Returning users
@@ -11,7 +11,7 @@ device; this one stays signed in. **Sign out other devices** on the same card do
 for a lost phone or a shared computer. Wrong current passwords are limited like failed logins
 (10 tries per 15 minutes). There is no reset by email for a forgotten password.
 
-Bootstrap creates the local super admin with:
+Bootstrap creates the local administrator with:
 
 - Email: `admin@flawment.local`
 - Password: `FlawmentAdmin123!`
@@ -29,13 +29,13 @@ users use `flawment123` as their local-only password.
 Permissions come in three independent layers: the **account** (company-wide),
 the **team** (people) and the **project** (work).
 
-**Account.** A **super admin** acts as the company's IT department: they see every
+**Account.** An **administrator** acts as the company's IT department: they see every
 project and may do everything in it without being a member, and they alone manage
-accounts, job titles and teams (the **People** and **Teams** pages). Super admins
+accounts, job titles and teams (the **People** and **Teams** pages). Administrators
 never join teams or projects and are never assigned tasks; their accounts and
 photos stay hidden from standard users. Everyone else has a **standard** account.
 
-**Team.** A super admin places people in teams and may make someone with a
+**Team.** An administrator places people in teams and may make someone with a
 managerial job title the team's **lead**. A lead sees *why* their own people are
 away (vacation, sick leave, business trip, other) and their team's time off in the
 dashboard calendar. Everyone else sees only that a colleague is out of office, and
@@ -44,7 +44,7 @@ the reason for their own time off. Team membership is visible to everyone.
 **Project.** Only **managers** (people whose job title can lead a team) and super
 admins can start a project; the creator becomes its **Owner**.
 
-| Capability | Contributor | Coordinator | Owner | Super admin |
+| Capability | Contributor | Coordinator | Owner | Administrator |
 | --- | --- | --- | --- | --- |
 | View the project, its people, stages and tasks | Yes | Yes | Yes | Every project |
 | Add tasks | Yes, for themselves or unassigned | Yes | Yes | Yes |

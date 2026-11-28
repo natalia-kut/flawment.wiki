@@ -69,7 +69,7 @@ leave it, and the description with its own button (or Ctrl+Enter). Only the chan
 an open page does not overwrite what others changed meanwhile. **Discussion** holds
 the comments, formatted with the same editor, and their replies (one level deep: a reply
 to a reply joins the same thread). Deleting a comment that has replies leaves "Comment
-deleted" in its place. Super admins appear there as "Administrator" to standard users.
+deleted" in its place. Administrators appear there as "Administrator" to standard users.
 **Files** holds up to 10 files of up to 4 MB (PNG, JPEG, WebP, PDF, DOCX, XLSX, PPTX, TXT,
 CSV): picked, dropped anywhere on the page, or pasted as a screenshot. They are stored in
 PostgreSQL (`TaskFile`) like profile photos, so they go with their task and its backups.
@@ -86,7 +86,7 @@ downloaded.
 
 ## Deleting tasks
 
-Owners, coordinators and super admins can delete any task in a project's task
+Owners, coordinators and administrators can delete any task in a project's task
 list with the bin that appears on hover, or on its page; contributors the tasks they added.
 Confirming in the dialog permanently removes that task; Cancel keeps it.
 Permissions and project ownership of the task are checked again on the server.
@@ -94,7 +94,7 @@ Deleting a task does not delete its project or other tasks.
 
 ## Project stages
 
-A project has a **Stages** tab. Owners, coordinators and super admins
+A project has a **Stages** tab. Owners, coordinators and administrators
 can create, edit and delete a stage with a name, description and optional deadline.
 Contributors can read stages. Names are checked for duplicates within the project.
 Stage cards show the number of completed tasks and total tasks assigned.

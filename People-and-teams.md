@@ -8,7 +8,7 @@ skills as chips, and upload or remove your photo. Click a colleague's name or fa
 (a project's people, comments, a task's assignee, the dashboard, Teams) to see their
 profile. Colleagues see the birthday as
 day and month only; the year never leaves the server. Your job title and team
-are read-only, because a super admin sets them; **Reports to** lists your team's
+are read-only, because an administrator sets them; **Reports to** lists your team's
 leads. Skills replace the earlier free-text description, which has been removed.
 
 A **status** ("🍽️ Lunch", "🚗 Commuting") is a short note with one emoji that
@@ -25,7 +25,7 @@ square of at most 512 pixels, and encodes WebP. The result is stored in
 `User.photo`, a PostgreSQL `BYTEA` column (Prisma `Bytes`). Photo bytes are never
 included in workspace JSON or session data. The authenticated photo endpoint
 serves any standard user's photo to signed-in users (the company directory is
-open) with private, non-cached responses; super admins' photos stay hidden.
+open) with private, non-cached responses; administrators' photos stay hidden.
 
 ## Teams, people and job titles
 
@@ -38,9 +38,9 @@ and all skills. The Dashboard shows your own team as rings with each person's
 open and late tasks (counted from projects you share) and who is away or
 celebrating today; you are always among them, and in a big team **+N more** leads to
 the team's page. **This month** on the Teams page greets everyone who joined
-this month (a super admin sees **New hires** to finish setting up above it). Empty teams are visible only to super admins.
+this month (an administrator sees **New hires** to finish setting up above it). Empty teams are visible only to administrators.
 
-A super admin also creates, renames and deletes teams, adds people to a team
+An administrator also creates, renames and deletes teams, adds people to a team
 (moving someone from another team asks for confirmation first), picks its lead
 and sees warnings when a team has no lead. **New hires** on the Teams page is one
 line of accounts still missing a job title or a team; click one to finish it.
@@ -48,17 +48,17 @@ line of accounts still missing a job title or a team; click one to finish it.
 **Job title requests.** A team lead opens someone in their team and chooses
 **Suggest a new job title** (from the list or a new name, with an optional
 reason). One request waits per person; a new one replaces it, and the lead can
-withdraw it. A super admin approves or declines it on the dashboard: approving
+withdraw it. An administrator approves or declines it on the dashboard: approving
 sets the title (adding it to the list when new) and, if it cannot lead, ends a
 lead role, which the request card warns about first. The lead sees the outcome
 on that person's card, and **Promoted this month** on the Teams page lets
 everyone congratulate them in the same card.
 
-**A super admin's dashboard** is about people rather than tasks: **Needs you**
+**An administrator's dashboard** is about people rather than tasks: **Needs you**
 (requests to decide, who still needs a job title or a team, teams without a
 lead), across the full width. It lists the first five people to set up, with **Show N more**
 for the rest, and **Set up →** opens that person's set-up on the Teams page.
-**People** (super admins only) lists every account to edit name, email, job title,
+**People** (administrators only) lists every account to edit name, email, job title,
 team and lead. Job titles come from a shared list: type to pick one, or type a new
 name to add it. A new title is managerial when its name says so (manager, lead,
 head, director, chief, CTO…, or kierownik, dyrektor, lider, szef); **Job titles**
@@ -75,7 +75,7 @@ sick leave, business trip or other, with an optional note. Ranges cannot overlap
 and can reach back at most 30 days. Colleagues only ever see that you are away
 ("Out of office until 20 Nov", or "Away 24 – 28 Nov" within the next 14 days).
 The type (sick leave is health data) is added only for your team's lead, not
-even for super admins; the server leaves it out for everyone else. The note is visible to
+even for administrators; the server leaves it out for everyone else. The note is visible to
 you alone. Away badges appear on team pages, in project People lists, when adding
 a project member and when assigning a task; back-to-back ranges read as one
 absence. The dashboard calendar stripes your own days off, and shows a team lead

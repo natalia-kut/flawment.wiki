@@ -6,7 +6,7 @@ How Flawment works, page by page. To install it, start with the
 | Page | What is in it |
 | --- | --- |
 | [Setup and configuration](Setup-and-configuration) | bootstrap, `.env`, migrations, sample data, troubleshooting |
-| [Accounts and permissions](Accounts-and-permissions) | super admin, teams, project roles, sessions |
+| [Accounts and permissions](Accounts-and-permissions) | administrator, teams, project roles, sessions |
 | [Projects and tasks](Projects-and-tasks) | project pages, tasks, comments, files, stages |
 | [Tasks board](Tasks-board) | the board across all projects |
 | [Documents](Documents) | templates and documents written from live data |

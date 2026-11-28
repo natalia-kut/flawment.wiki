@@ -7,7 +7,7 @@ This page has the details.
 It checks Node.js and Docker, copies `.env.example` to `.env` if missing, installs
 exact dependencies from `package-lock.json` using `npm ci`, starts PostgreSQL in
 Docker Compose, waits up to 120 seconds for its health check, applies committed
-migrations, generates Prisma Client, and seeds the super admin. No separate `npm install` is needed.
+migrations, generates Prisma Client, and seeds the administrator. No separate `npm install` is needed.
 It exits on failure; fix the reported problem and rerun it.
 
 Start the web application afterward:
@@ -114,7 +114,7 @@ and leads whose title is not lose the role), project
 specializations and the profile description are removed, and project roles become Owner (the project's
 creator), Coordinator (former admins and managers) and Contributor (former
 participants). `npm run db:seed` adds sample teams, job titles, birthdays, time
-off and a sample super admin profile and photo, filling in only what is empty.
+off and a sample administrator profile and photo, filling in only what is empty.
 
 ## Troubleshooting
 

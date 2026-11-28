@@ -1,7 +1,7 @@
 ![Weekly update generated from a project's data, next to the list of templates](https://raw.githubusercontent.com/natalia-kut/flawment/main/.github/screenshots/documents.webp)
 
 Document templates belong to their creator. Standard users can only read or change
-their own custom templates; super admins can manage all, including legacy
+their own custom templates; administrators can manage all, including legacy
 templates without an owner. Built-in templates remain available to signed-in users.
 Documents are written from a project's live data. Besides figures and tables they have an
 **attention list** (late and unowned work, deadlines during someone's time off, stages at
