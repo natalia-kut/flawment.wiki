@@ -42,6 +42,14 @@ overriding `DATABASE_URL` in `.env.local`, since Prisma uses `.env`.
 Variables already exported in your shell take precedence over `.env`.
 Restart the development server after changing configuration.
 
+Optional settings, all described in `.env.example`:
+
+| Variable | What for |
+| --- | --- |
+| `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` | Flawiusz (see the README) |
+| `APP_URL` | the address in Slack and Discord links; on Vercel it defaults to the production address |
+| `CRON_SECRET` | protects `/api/cron/daily`; required on Vercel for reminders and webhook retries, see [Integrations](Integrations#set-cron_secret-on-vercel) |
+
 The Compose database, user, and password are `flawment`, `app_user`, and `test`.
 These credentials are for local development only. PostgreSQL is exposed only on
 the host's loopback interface. If port 5432 is occupied, change `POSTGRES_PORT`
@@ -94,6 +102,13 @@ npm run dev
 ```
 
 Alternatively, run `npm run bootstrap` and then `npm run dev`.
+
+**Restart `npm run dev` after any migration that adds a model.** A development server
+started before it keeps the old Prisma Client, and every page or request that touches the
+new model fails with "Cannot read properties of undefined", while the tests still pass.
+
+For notifications and integrations: the `api_tokens`, `notifications` and `webhooks`
+migrations only add tables and an enum value; no existing data changes.
 The stage migration adds `ProjectStage` and a nullable task-stage reference;
 existing tasks start without a stage. Do not reset the database.
 

@@ -10,6 +10,9 @@ card: enter the current one and the new one twice. Changing it signs you out on 
 device; this one stays signed in. **Sign out other devices** on the same card does only that,
 for a lost phone or a shared computer. Wrong current passwords are limited like failed logins
 (10 tries per 15 minutes). There is no reset by email for a forgotten password.
+Changing your password also revokes your personal access tokens (see
+[Integrations](Integrations#access-tokens)), which live on the same **Sign-in & security**
+tab of **My profile**.
 
 Bootstrap creates the local administrator with:
 

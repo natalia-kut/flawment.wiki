@@ -6,4 +6,5 @@
 - [Tasks board](Tasks-board)
 - [Documents](Documents)
 - [People and teams](People-and-teams)
+- [Integrations](Integrations)
 - [Testing](Testing)

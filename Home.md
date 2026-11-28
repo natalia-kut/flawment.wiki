@@ -11,4 +11,5 @@ How Flawment works, page by page. To install it, start with the
 | [Tasks board](Tasks-board) | the board across all projects |
 | [Documents](Documents) | templates and documents written from live data |
 | [People and teams](People-and-teams) | profiles, statuses, teams, job titles, time off |
+| [Integrations](Integrations) | notifications, Slack and Discord, deadline reminders, calendar feed, access tokens |
 | [Testing](Testing) | automated tests and manual checks |
