@@ -57,7 +57,7 @@ Each channel shows when its last message was delivered, or why it failed.
 
 A status change as it arrives in Discord, with a link to the task and the project in the footer:
 
-![A Flawment message in a Discord channel: Natalia Kwiatek moved a task to In progress](https://raw.githubusercontent.com/natalia-kut/flawment/main/.github/screenshots/discord-message.webp)
+![A Flawment message in a Discord channel: Natalia Kwiatek moved a task to In progress](https://raw.githubusercontent.com/wiki/natalia-kut/flawment/images/discord-message.webp)
 
 **What is posted.** Who did what, the task's name and a link to it. Comments are only
 announced ("Anna commented on …"), never quoted, and time off never appears. Anyone in
