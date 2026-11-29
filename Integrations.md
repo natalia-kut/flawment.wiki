@@ -140,6 +140,10 @@ overdue in the portal project?", "what did I finish last week?".
 3. Other clients: an HTTP (streamable) MCP server at `/api/mcp`, with the header
    `Authorization: Bearer <token>`.
 
+Asked about a project, Claude Code called the tools four times and answered from them:
+
+![Claude Code answering "What is the status of the Customer Self-Service Portal project? Who is involved in it?" with progress by stage, late and unassigned tasks, and the people on the project, from the Flawment MCP server](https://raw.githubusercontent.com/wiki/natalia-kut/flawment/images/mcp-claude-code.webp)
+
 The tools are read-only and see exactly what the token's owner sees, with the same rules as
 the app (administrators stay hidden from standard users):
 
