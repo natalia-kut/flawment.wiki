@@ -118,7 +118,7 @@ profile → Sign-in & security**: give a name, choose one use, and an expiry of 
 
 | Use | What it may do |
 | --- | --- |
-| AI assistants (MCP) | read projects, tasks and the team (the MCP server is coming) |
+| AI assistants (MCP) | read projects and tasks through the MCP server, see below |
 | Calendar feed | serve your calendar feed, and nothing else |
 
 - A token is shown **once**, right after it is made. Flawment keeps only a hash of it and its
@@ -127,6 +127,34 @@ profile → Sign-in & security**: give a name, choose one use, and an expiry of 
   stops a token at once.
 - Changing your password revokes all your tokens.
 - A token can see exactly what you can see, no more.
+
+## AI assistants (MCP)
+
+Flawment is an [MCP](https://modelcontextprotocol.io) server, so assistants such as Claude
+Code, Claude Desktop, Cursor or VS Code can answer questions about your work: "what is
+overdue in the portal project?", "what did I finish last week?".
+
+1. Create a token for **AI assistants (MCP)** on **My profile → Sign-in & security**.
+2. Flawment shows a ready command for Claude Code; run it in a terminal:
+   `claude mcp add --transport http flawment https://<your Flawment>/api/mcp --header "Authorization: Bearer flw_…"`
+3. Other clients: an HTTP (streamable) MCP server at `/api/mcp`, with the header
+   `Authorization: Bearer <token>`.
+
+The tools are read-only and see exactly what the token's owner sees, with the same rules as
+the app (administrators stay hidden from standard users):
+
+| Tool | What it returns |
+| --- | --- |
+| `get_current_date` | today in Warsaw, for questions about "this week" |
+| `list_projects` | the projects you can see |
+| `get_project` | a project's details and members |
+| `list_tasks` | tasks, filtered by project, assignee, "mine", title or a date range |
+| `get_task` | one task with its description |
+
+They are Flawiusz's own tools, so the assistant in the app and MCP clients answer from the same
+code. A tool reaches MCP only by being listed in `lib/mcp/server.ts`; tools that draw buttons in
+the chat never do. Unlike the calendar link, a token for AI assistants travels in a header, never
+in an address.
 
 ## Calendar feed
 
