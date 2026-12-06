@@ -9,10 +9,46 @@ To change your password, open **My profile** and use **Change password** on the 
 card: enter the current one and the new one twice. Changing it signs you out on every other
 device; this one stays signed in. **Sign out other devices** on the same card does only that,
 for a lost phone or a shared computer. Wrong current passwords are limited like failed logins
-(10 tries per 15 minutes). There is no reset by email for a forgotten password.
+(10 tries per 15 minutes). A forgotten password is reset with a one-time link from an
+administrator (see below).
 Changing your password also revokes your personal access tokens (see
 [Integrations](Integrations#access-tokens)), which live on the same **Sign-in & security**
 tab of **My profile**.
+
+### Invitations and forgotten passwords
+
+An administrator makes a **one-time link** to set a password. Flawment emails it to the
+person when an SMTP server is set in `SMTP_URL` (locally, Mailpit catches the email:
+open http://localhost:8025). When the email was sent, the dialog says so and keeps the
+link behind **Email didn't arrive? Show the link**; with no email set up, or when sending
+fails, it shows the link straight away to pass on by hand. Open registration stays
+available alongside it.
+
+- **Adding a person.** On **People**, **Add person** creates the account (name, email,
+  username, optionally a team) and shows the link. The account has no password until
+  the person opens the link at `/set-password`, chooses one and is signed in. Nobody
+  else ever knows it: there is no temporary password. Until then the person is marked
+  **Invited** on the People page. The link works for 7 days; if it is lost or
+  expires, **Generate invitation link** in their edit dialog makes another.
+  **Revoke invitation** there deletes the unused account, and its link stops working.
+  Once the person has set a password, the invitation can no longer be revoked.
+- **Forgotten password.** The person asks an administrator: the login page says so, with
+  the address in `ADMIN_CONTACT_EMAIL` when it is set (see
+  [Setup and configuration](Setup-and-configuration)).
+  In that person's edit dialog on **People**, **Generate new password link** makes a
+  link valid for 24 hours. The old password keeps working until the new one is set.
+
+Each link is shown once and works once; a new link replaces the previous one. Only its
+SHA-256 hash is stored (table `PasswordLink`), like session tokens; the token exists
+only in the email and on the administrator's screen. Setting a password
+from a link signs the person out on every device, revokes their access tokens and
+clears failed login attempts, as changing the password does.
+
+![The Add a person dialog on the People page: the link was emailed to Iga, valid for 7 days, and can still be shown and copied](https://raw.githubusercontent.com/wiki/natalia-kut/flawment/images/add-person-link.webp)
+
+![The invitation email in Mailpit: Your Flawment account is ready, with a Set your password button](https://raw.githubusercontent.com/wiki/natalia-kut/flawment/images/invitation-email.webp)
+
+![A person's edit dialog on the People page: a new password link, valid for 24 hours, was emailed to them and can still be copied](https://raw.githubusercontent.com/wiki/natalia-kut/flawment/images/password-reset-link.webp)
 
 Bootstrap creates the local administrator with:
 
@@ -76,5 +112,6 @@ Sessions use random opaque cookies (`HttpOnly`, `SameSite=Lax`, `Secure` in
 production) and hashed tokens in PostgreSQL, expire after seven days, and are
 revoked on logout. Passwords use salted scrypt hashes, compatible with the
 existing seed. Login allows ten attempts per email per 15-minute window. Production
-must use HTTPS for the secure session cookie. Email invitations and password
-recovery are not implemented yet.
+must use HTTPS for the secure session cookie. Invitations and password resets use
+one-time links, emailed when `SMTP_URL` is set and shown to the administrator either
+way (see above).

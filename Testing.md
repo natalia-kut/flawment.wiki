@@ -9,7 +9,7 @@ dates, progress, workspace task aggregation, time off, birthdays, anniversaries 
 statuses. Integration tests check account and project access (who may start a
 project and name coordinators), task creation/editing/deletion by each role, status
 changes, the task page, its comments and files, stages, profiles, teams, job titles, time off and who may see what,
-access tokens, the calendar feed, notifications, Slack and Discord webhooks and deadline reminders.
+access tokens, invitation and password reset links (single use, expiry, signing out everywhere), the calendar feed, notifications, Slack and Discord webhooks and deadline reminders.
 
 They run on a database of their own beside yours: for `flawment` it is `flawment_test`,
 which `npm run test:integration` creates on first use and migrates on every run. Your
@@ -60,6 +60,18 @@ Use the Move to select as a keyboard alternative and check a contributor account
 Create Planning, assign a task to it, filter by Planning, rename
 the stage, then delete it. The task must remain visible with No stage.
 Tests cover permissions, project boundaries, validation, assignment and deletion.
+
+### Invitations and password resets
+
+As the administrator, open **People**, choose **Add person** and fill in the form. The
+dialog says the link was emailed: find the email in Mailpit (http://localhost:8025) and
+open its link in a private window: it greets the person by name and shows their
+email. Set a password: you are signed in. Open the link again: it no longer works. Back
+as the administrator, the person is no longer marked **Invited**. Then open someone's edit
+dialog, choose **Generate new password link**, and check that their old password still
+signs in until the link is used, and that using it signs out their other sessions.
+Finally invite someone else and choose **Revoke invitation** in their edit dialog: they
+disappear from People and their link says it no longer works.
 
 ### Roles and time off
 

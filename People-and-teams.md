@@ -59,7 +59,9 @@ everyone congratulate them in the same card.
 lead), across the full width. It lists the first five people to set up, with **Show N more**
 for the rest, and **Set up →** opens that person's set-up on the Teams page.
 **People** (administrators only) lists every account to edit name, email, job title,
-team and lead. Job titles come from a shared list: type to pick one, or type a new
+team and lead. **Add person** creates an account and gives a one-time link to set its
+password, and each person's edit dialog makes a password reset link (see
+[Accounts and permissions](Accounts-and-permissions#invitations-and-forgotten-passwords)). Job titles come from a shared list: type to pick one, or type a new
 name to add it. A new title is managerial when its name says so (manager, lead,
 head, director, chief, CTO…, or kierownik, dyrektor, lider, szef); **Job titles**
 on the same page lists every title with a switch to correct that guess. Only people
