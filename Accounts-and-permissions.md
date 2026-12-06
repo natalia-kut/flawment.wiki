@@ -106,6 +106,30 @@ project also deletes its tasks, stages, memberships and project-specific documen
 templates. Standard users only see projects they belong to. Project permissions
 live in `lib/rbac.ts`; every server action rechecks them.
 
+## Deactivating an account
+
+Accounts are deactivated, not deleted, so comments, files, tasks and projects keep their
+author. In someone's edit dialog on **People**, **Deactivate account** (after a
+confirmation):
+
+- signs them out on every device at once and stops them signing in; their access tokens
+  and any password link stop working;
+- makes their open tasks (to do, in progress, in review) unassigned, so someone else can
+  take them; finished tasks keep who did them;
+- ends their team lead role and drops pending job title suggestions about or from them;
+- leaves them out of People, Teams, notifications, reminders and the lists for adding
+  members or assigning tasks. Where they still appear (their projects, their comments,
+  the Deactivated list) their face is greyed out with **Deactivated** written round the foot of the circle,
+  and the text beside it says so too.
+
+You cannot deactivate yourself or the last active administrator. Deactivated accounts are
+listed under **Deactivated** on the People page, with the date; **Reactivate** lets the
+person sign in again with their old password. Their tasks stay with whoever took them, and
+a lead role has to be given back on the People or Teams page. An invitation nobody has used yet is
+revoked instead (see above), which deletes the account.
+
+![The confirmation before deactivating Ola's account, listing what happens](https://raw.githubusercontent.com/wiki/natalia-kut/flawment/images/deactivate-account.webp)
+
 ## Sessions and passwords
 
 Sessions use random opaque cookies (`HttpOnly`, `SameSite=Lax`, `Secure` in

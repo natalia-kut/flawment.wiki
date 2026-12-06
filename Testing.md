@@ -73,6 +73,14 @@ signs in until the link is used, and that using it signs out their other session
 Finally invite someone else and choose **Revoke invitation** in their edit dialog: they
 disappear from People and their link says it no longer works.
 
+### Deactivating an account
+
+Sign in as a sample user in one browser and as the administrator in another. Deactivate
+the user from their edit dialog on **People**: the page says how many open tasks became
+unassigned, and the user's own tab ends up on the sign-in page, where their password is
+refused. Their comments now say *deactivated*, and their projects show the badge.
+Reactivate them under **Deactivated**: they sign in again with the same password.
+
 ### Roles and time off
 
 Run `npm test`, `npm run test:integration` and `npm run lint`.
