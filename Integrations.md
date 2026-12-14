@@ -161,6 +161,7 @@ Every token for AI assistants can read:
 | `find_people` | people you work with: on a shared project or in your team |
 | `list_absences` | their time off in a period; the type only for yourself and, for a lead, the team |
 | `list_notifications` | your latest notifications, without marking them read |
+| `find_planning_candidates` | for those who may start projects: people who could staff one, with skills, job titles, past projects, time off and open tasks |
 | `get_template_format`, `list_templates`, `render_document` | document templates and documents written from them |
 
 A token that may also make changes adds `create_task`, `update_task`, `update_task_status`,
