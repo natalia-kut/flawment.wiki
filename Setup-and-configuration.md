@@ -47,7 +47,7 @@ Optional settings, all described in `.env.example`:
 | Variable | What for |
 | --- | --- |
 | `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` | Flawiusz (see the README) |
-| `SMTP_URL`, `MAIL_FROM` | email for invitations and new password links. Locally `smtp://localhost:1025`, the Mailpit container: read the email at http://localhost:8025. On Vercel, a provider's SMTP URL (for example `smtps://user:password@smtp.example.com:465`). Empty: no email, links are passed on by hand |
+| `SMTP_URL`, `MAIL_FROM` | email for invitations, new password links and emails sent from Flawiusz's drafts. Locally `smtp://localhost:1025`, the Mailpit container: read the email at http://localhost:8025. On Vercel, a provider's SMTP URL (for example `smtps://user:password@smtp.example.com:465`). Empty: no email, links are passed on by hand |
 | `ADMIN_CONTACT_EMAIL` | optional; the address the sign-in page gives for a forgotten password, such as your IT team's. Use a shared address, not an administrator's login: the page is public |
 | `APP_URL` | the address in links sent outside the app: Slack and Discord messages and the emails with a password link; on Vercel it defaults to the production address |
 | `CRON_SECRET` | protects `/api/cron/daily`; required on Vercel for reminders and webhook retries, see [Integrations](Integrations#set-cron_secret-on-vercel) |

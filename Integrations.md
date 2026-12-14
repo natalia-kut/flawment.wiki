@@ -118,7 +118,7 @@ profile → Sign-in & security**: give a name, choose one use, and an expiry of 
 
 | Use | What it may do |
 | --- | --- |
-| AI assistants (MCP) | read projects and tasks through the MCP server, see below |
+| AI assistants (MCP) | read your work through the MCP server; with changes allowed, also edit tasks. See below |
 | Calendar feed | serve your calendar feed, and nothing else |
 
 - A token is shown **once**, right after it is made. Flawment keeps only a hash of it and its
@@ -144,20 +144,31 @@ Asked about a project, Claude Code called the tools four times and answered from
 
 ![Claude Code answering "What is the status of the Customer Self-Service Portal project? Who is involved in it?" with progress by stage, late and unassigned tasks, and the people on the project, from the Flawment MCP server](https://raw.githubusercontent.com/wiki/natalia-kut/flawment/images/claude-code-mcp.webp)
 
-The tools are read-only and see exactly what the token's owner sees, with the same rules as
-the app (administrators stay hidden from standard users):
+The tools see exactly what the token's owner sees, with the same rules as the app
+(administrators stay hidden from standard users; others' time off shows only as dates).
+Every token for AI assistants can read:
 
 | Tool | What it returns |
 | --- | --- |
-| `get_current_date` | today in Warsaw, for questions about "this week" |
-| `list_projects` | the projects you can see |
-| `get_project` | a project's details and members |
-| `list_tasks` | tasks, filtered by project, assignee, "mine", title or a date range |
-| `get_task` | one task with its description |
+| `get_current_date` | today in Warsaw |
+| `get_current_user` | who you are: name, pronouns, job title, team, your projects and role in each |
+| `list_projects` | the projects you can see, with status, dates, your role and open tasks |
+| `get_project` | a project's details, stages and members |
+| `list_tasks` | tasks, filtered by project, assignee, "mine", title, status, open, overdue, this or last week or a date range, with the total |
+| `get_task` | one task with its description, who added it and its latest comments |
+| `count_tasks` | task counts by status, with overdue ones, per person or per project |
+| `summarize_week` | a week's created, completed and still-open tasks |
+| `find_people` | people you work with: on a shared project or in your team |
+| `list_absences` | their time off in a period; the type only for yourself and, for a lead, the team |
+| `list_notifications` | your latest notifications, without marking them read |
+| `get_template_format`, `list_templates`, `render_document` | document templates and documents written from them |
+
+A token that may also make changes adds `create_task`, `update_task`, `update_task_status`,
+`add_comment` and `save_template`, with the app's permissions and notifications.
 
 They are Flawiusz's own tools, so the assistant in the app and MCP clients answer from the same
-code. A tool reaches MCP only by being listed in `lib/mcp/server.ts`; tools that draw buttons in
-the chat never do. Unlike the calendar link, a token for AI assistants travels in a header, never
+code. A tool reaches MCP only by being listed in `lib/mcp/server.ts`; tools that draw buttons or
+cards in the chat never do, so email drafts and questions with buttons stay in the app. Unlike the calendar link, a token for AI assistants travels in a header, never
 in an address.
 
 ## Calendar feed
