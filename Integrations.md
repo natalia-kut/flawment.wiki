@@ -165,13 +165,29 @@ Every token for AI assistants can read:
 | `find_planning_candidates` | for those who may start projects: people who could staff one, with skills, job titles, past projects, time off and open tasks |
 | `get_template_format`, `list_templates`, `render_document` | document templates and documents written from them |
 
-A token that may also make changes adds `create_task`, `update_task`, `update_task_status`,
-`add_comment` and `save_template`, with the app's permissions and notifications.
+A token that may also make changes adds these, with the app's permissions and notifications:
 
-They are Flawiusz's own tools, so the assistant in the app and MCP clients answer from the same
-code. A tool reaches MCP only by being listed in `lib/mcp/server.ts`; tools that draw buttons or
-cards in the chat never do, so email drafts, deleting tasks and questions with buttons stay in the app. Unlike the calendar link, a token for AI assistants travels in a header, never
-in an address.
+| Tool | What it does |
+| --- | --- |
+| `create_task`, `update_task`, `update_task_status` | adds, edits and moves tasks |
+| `add_comment` | comments on a task, or replies |
+| `delete_task` | deletes one task for good, with its comments and files |
+| `create_stage`, `update_stage` | adds and changes stages in a project you manage |
+| `update_project` | changes the name, description, status or dates of a project you manage |
+| `add_project_member` | adds an active person to a project you manage |
+| `add_time_off`, `remove_time_off` | records and cancels your own time off |
+| `send_email` | emails up to 10 people you work with, one message each; replies go to you. Needs `SMTP_URL` |
+| `save_template` | saves a document template |
+
+In the app's chat, emails and deleting tasks wait for a click on a card. MCP has no cards, so the
+client's question before each call takes their place: keep it on for `send_email` and
+`delete_task`, as the app cannot enforce it. Both calls must name the person or the task title, not just
+the id, and are refused when they do not match, so you can see what you are approving.
+
+Apart from `send_email` and `delete_task`, they are Flawiusz's own tools, so the assistant in the app
+and MCP clients answer from the same code. A tool reaches MCP only by being listed in
+`lib/mcp/server.ts`; tools that draw buttons or cards in the chat never do. Unlike the calendar link,
+a token for AI assistants travels in a header, never in an address.
 
 ## Calendar feed
 
