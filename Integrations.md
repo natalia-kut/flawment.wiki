@@ -156,6 +156,7 @@ Every token for AI assistants can read:
 | `get_project` | a project's details, stages and members |
 | `list_tasks` | tasks, filtered by project, assignee, "mine", title, status, open, overdue, this or last week or a date range, with the total |
 | `get_task` | one task with its description, who added it and its latest comments |
+| `list_comments` | the latest comments across all tasks you can see, or in one project or by one person |
 | `count_tasks` | task counts by status, with overdue ones, per person or per project |
 | `summarize_week` | a week's created, completed and still-open tasks |
 | `find_people` | people you work with: on a shared project or in your team |
@@ -169,7 +170,7 @@ A token that may also make changes adds `create_task`, `update_task`, `update_ta
 
 They are Flawiusz's own tools, so the assistant in the app and MCP clients answer from the same
 code. A tool reaches MCP only by being listed in `lib/mcp/server.ts`; tools that draw buttons or
-cards in the chat never do, so email drafts and questions with buttons stay in the app. Unlike the calendar link, a token for AI assistants travels in a header, never
+cards in the chat never do, so email drafts, deleting tasks and questions with buttons stay in the app. Unlike the calendar link, a token for AI assistants travels in a header, never
 in an address.
 
 ## Calendar feed
