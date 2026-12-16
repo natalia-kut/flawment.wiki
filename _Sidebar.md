@@ -6,5 +6,6 @@
 - [Tasks board](Tasks-board)
 - [Documents](Documents)
 - [People and teams](People-and-teams)
+- [Flawiusz](Flawiusz)
 - [Integrations](Integrations)
 - [Testing](Testing)

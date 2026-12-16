@@ -153,7 +153,8 @@ Every token for AI assistants can read:
 | `get_current_date` | today in Warsaw |
 | `get_current_user` | who you are: name, pronouns, job title, team, your projects and role in each |
 | `list_projects` | the projects you can see, with status, dates, your role and open tasks |
-| `get_project` | a project's details, stages and members |
+| `get_project` | a project's details, stages and members, with deactivated accounts listed apart |
+| `get_project_health` | how a project is doing: progress against time, a forecast of when it finishes, each stage, and what needs attention first |
 | `list_tasks` | tasks, filtered by project, assignee, "mine", title, status, open, overdue, this or last week or a date range, with the total |
 | `get_task` | one task with its description, who added it and its latest comments |
 | `list_comments` | the latest comments across all tasks you can see, or in one project or by one person |
@@ -173,19 +174,21 @@ A token that may also make changes adds these, with the app's permissions and no
 | `add_comment` | comments on a task, or replies |
 | `delete_task` | deletes one task for good, with its comments and files |
 | `create_stage`, `update_stage` | adds and changes stages in a project you manage |
+| `delete_stage` | deletes a stage; its tasks stay in the project |
 | `update_project` | changes the name, description, status or dates of a project you manage |
 | `add_project_member` | adds an active person to a project you manage |
+| `remove_project_member` | takes a person off a project you manage; their tasks there become unassigned |
 | `add_time_off`, `remove_time_off` | records and cancels your own time off |
 | `send_email` | emails up to 10 people you work with, one message each; replies go to you. Needs `SMTP_URL` |
 | `save_template` | saves a document template |
 
-In the app's chat, emails and deleting tasks wait for a click on a card. MCP has no cards, so the
-client's question before each call takes their place: keep it on for `send_email` and
-`delete_task`, as the app cannot enforce it. Both calls must name the person or the task title, not just
-the id, and are refused when they do not match, so you can see what you are approving.
+In the chat with [Flawiusz](Flawiusz), emails, deleting and removing people wait for a click on a card. MCP
+has no cards, so the client's question before each call takes their place: keep it on for `send_email`,
+`delete_task`, `delete_stage` and `remove_project_member`, as the app cannot enforce it. These calls must
+name the person, task or stage, not just the id, and are refused when they do not match, so you can see
+what you are approving.
 
-Apart from `send_email` and `delete_task`, they are Flawiusz's own tools, so the assistant in the app
-and MCP clients answer from the same code. A tool reaches MCP only by being listed in
+Apart from those four, they are Flawiusz's own tools, so the assistant in the app and MCP clients answer from the same code. A tool reaches MCP only by being listed in
 `lib/mcp/server.ts`; tools that draw buttons or cards in the chat never do. Unlike the calendar link,
 a token for AI assistants travels in a header, never in an address.
 
