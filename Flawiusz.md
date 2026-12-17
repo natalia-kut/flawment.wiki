@@ -16,7 +16,7 @@ answer, the message box offers what you may want to ask next: **Tab** or **→**
 - **Say how a project is doing:** whether it will finish in time at the recent pace, and what
   needs attention first, from the same figures as the Documents page.
 - **Prepare a document** such as a weekly update or a roadmap: a card in the chat previews it and
-  opens it on the Documents page to export as PDF.
+  opens it on the Documents page to export as PDF. The preview also opens over the full-screen chat; **Esc** closes it first.
 - **Change tasks** when asked: add them, edit their title, description, priority,
   deadline, assignee or stage, move them on the board and comment, with your permissions.
   Deleting takes a click on **Delete** on the card it shows.
@@ -69,6 +69,26 @@ current state, so they omit reopened tasks and older completions without a
 recorded date. The tool activity shows names and outcomes. Chat-only cards
 (drafts, emails, questions with buttons) stay in the app, while read tools such as
 the weekly summary also work through MCP.
+
+## Model limitations
+
+Flawiusz runs on a free model, so his answers are not always polished. The app's
+checks and cards stop wrong changes, but the wording can still be off:
+
+- **Mixed languages.** In Polish he sometimes slips in a word from another
+  language or invents one, for example a German verb with a Polish ending.
+- **Grammar and spelling.** Names can come out in the wrong case, and the odd typo
+  appears.
+- **Who is who.** Now and then he writes about the person he is talking to in the
+  third person, or as if he were them.
+- **Following the rules.** Occasionally he writes a plan as plain text instead of
+  showing the card, or repeats what a card already shows. Asking again, for example
+  "show it as a draft", usually fixes it.
+- **Daily limit.** Without OpenRouter credits there are 50 requests a day, and one
+  question can take several of them.
+
+A stronger model fixes most of this: set `LLM_MODEL` to it, as described in the
+README.
 
 ## Try the demo
 
